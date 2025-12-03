@@ -1,0 +1,2621 @@
+:root{
+  --color-bg: #EEEEEE;
+  --color-white: #FFFFFF;
+  --color-red: #BF1823;
+  --color-red-active: #881119;
+  --color-red-hover: #D4646C;
+  --text-muted: #575657;
+  --card-radius: 16px;
+  --shadow: 0 2px 6px rgba(0,0,0,0.030);
+    --border-radius: 16px;
+}
+
+/* BASE */
+*{box-sizing:border-box}
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--color-bg);
+  color: #252425;
+  display: flex;
+}
+
+
+/* Video de fondo */
+#bg-video {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* === OVERLAY GLOBAL === */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: none;                /* Oculto por defecto */
+  justify-content: flex-end;    /* Para paneles laterales */
+  align-items: stretch;         /* Ocupa todo */
+  background: rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1000;                /* Siempre encima */
+}
+
+/* Cuando se activa */
+.overlay.overlay--visible {
+  display: flex;
+  opacity: 1;
+}
+
+/* Contenedor central */
+.login-wrapper {
+  position: fixed;
+  top:50%; left:50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 900px;
+  z-index:1;
+}
+
+/* Tarjeta general */
+.main-card {
+  display: flex;
+  background-color: rgba(255,255,255,0.85);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.welcome-column {
+  flex:1;
+  padding: 32px;
+  color: #252425;
+}
+
+/* Columna derecha */
+.login-column {
+  flex:1;
+  padding: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Tarjeta login */
+.login-card {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+}
+
+.login-card h2{
+  margin-bottom: 24px;
+}
+
+
+/* Inputs */
+.password-wrapper {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.password-wrapper input {
+  width:100%;
+  padding: 12px 14px;
+  border-radius:16px;
+  border:1px solid #ddd;
+  font-size: 14px;
+}
+
+/* Icono dentro del input */
+.password-wrapper img {
+  width: 22px;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* Checkbox */
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  margin-top: 4px;
+  margin-bottom: 10px;
+  color: #252425;
+}
+
+.remember input {
+  width: 16px;
+  height: 16px;
+}
+
+
+/* Botón */
+.btn-primary {
+  background: var(--color-red);
+  color: var(--color-white);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+}
+.btn-white-svg img {
+  filter: brightness(0) invert(1); /* hace que un SVG negro se vea blanco */
+}
+
+
+.btn-primary:hover { background: var(--color-red-hover); }
+.btn-primary:active { background: var(--color-red-active); }
+
+/* Olvidé mi contraseña */
+/* Olvidé mi contraseña */
+.forgot {
+  display: block;
+  text-align: right;     /* ← A LA DERECHA */
+  margin-top: 12px;
+  font-size: 14px;
+  color: #575657;
+  text-decoration: underline;   /* ← SIEMPRE LINK */
+  cursor: pointer;
+}
+
+.signup-link {
+  color: #BF1823;  /* rojo como el botón */
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+
+
+/* Responsive */
+@media(max-width: 900px){
+  .main-card { flex-direction: column; }
+}
+
+
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:var(--color-white);
+  height:100vh;
+  position:fixed;
+  left:0; top:0;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow: var(--shadow);
+
+  /* === Ajustes de márgenes y alineación Sidebar === */
+.sidebar {
+  justify-content: flex-start; /* permite que los márgenes funcionen */
+  align-items: flex-start; /* alinea todo a la izquierda */
+
+}
+
+.logo img {
+  margin-top: 32px; /* ya incluido en padding */
+  margin-bottom: 16px; /* espacio con "Hola, usuario" */
+  display: block;
+}
+
+.user-info {
+  margin-bottom: 16px/* espacio con buscador */
+}
+/* Asegura Poppins en el botón del usuario del nav */
+.user-info .btn-text,
+.user-info .btn-text span,
+.user-info .btn-text strong {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 500;
+}
+.search-input {
+  margin-bottom: 40px;
+}
+
+.menu {
+  margin-bottom: 0; /* evita espacios extra */
+}
+
+.sidebar-footer {
+  margin-top: auto; /* lo empuja al final del sidebar */
+  border-top: 1px solid #E0E0E0;
+  padding-top: 16px;
+}
+
+}
+.logo img{width:154px;margin-top: 32px;}
+.user-info{margin-top:16px;font-size:16px;}
+.search-input{margin:16px 0;padding:8px;border:1px solid #ddd;border-radius:16px;width:100%}
+.menu{list-style:none;padding:0;margin:8px 0}
+.menu li{margin:24px 0}
+.menu a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:16px}
+.menu a:hover{color:var(--color-red)}
+.sidebar-footer{font-size:13px;color:#777}
+
+/* MAIN CONTENT */
+.main-content{margin-left:240px;padding:24px 32px;flex:1}
+.page-container{
+  background:var(--color-white);
+  border-radius:16px;
+  padding:24px;
+  box-shadow: var(--shadow);
+}
+
+/* === HEADER PRINCIPAL === */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom:24px;
+  background-color: #FFFFFF;
+  padding: 20px 24px;
+  border-radius: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.10);
+
+}
+/* Asegura que los botones del header usen Poppins */
+.main-header .btn-text,
+.main-header .btn-text span,
+.main-header .btn-text img {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 500; /* ajusta si quieres 400/600 */
+}
+
+/* --- IZQUIERDA --- */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-left h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #252425;
+  line-height: 1;
+}
+
+.icono-header {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* --- DERECHA --- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap:8px;
+}
+
+/* Botones de texto (Ayuda, Carrito, Notificaciones) */
+.btn-text {
+   background:none;border:none;color:#575657;padding:6px 8px;font-weight:500;
+
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+   justify-content: center;
+   gap: 8px
+  
+}
+
+.icon-left img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+
+
+
+
+
+
+/* Botón principal con ícono a la izquierda */
+.btn-primary-left {
+  background: var(--color-red);
+  color: var(--color-white);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  font-size: 16px;
+}
+
+/* Ícono a la izquierda */
+.btn-primary-left .icon-left img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.btn-primary-left:hover{background:var(--color-red-hover)}
+.btn-primary-left:active{background:var(--color-red-active)}
+
+
+
+
+
+.btn-secondary{
+  background:var(--color-white);
+  color:var(--color-red);
+  border:1.5px solid var(--color-red);
+  padding:8px 16px;
+  gap: 16px;
+    border-radius: 16px;
+    justify-content: center;
+    font-weight:600;
+      font-size:14px;
+        cursor:pointer;
+      font-family: "Poppins", sans-serif;
+}
+
+.btn-secondary:hover{border-color:var(--color-red-hover);color:var(--color-red-hover)}
+
+
+.btn-text:hover{color:#575657;font-weight:600}
+
+.btn-text img,
+.btn-secondary img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  vertical-align: middle;
+  
+}
+
+/* SECTIONS */
+.section-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px}
+
+
+.section-actions{display:flex;gap:16px;align-items:center; padding: 16px; border-radius: 16px;} 
+.fleet-section,.favorites-section{margin-top:16px}
+
+
+/* BASE */
+
+
+
+
+/* CARROUSEL */
+.carousel {
+  position: relative;
+  margin: 20px 0;
+  width: 100%;
+}
+
+
+.carousel-viewport {
+  overflow: hidden; /* solo ocultamos scroll horizontal */
+  width: 100%;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.4s ease;
+    width: 100%;
+}
+
+
+/* Página interna del carrusel */
+.carousel-page {
+    flex: 0 0 100%;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    grid-template-rows: repeat(var(--rows), 1fr);
+    gap: 16px;
+    padding: 10px 0;
+}
+/* BOTONES DEL CARRUSEL */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #bf1823;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.carousel-btn.prev { left: -10px; }
+.carousel-btn.next { right: -10px; }
+.carousel-btn:disabled { opacity: 0.3; cursor: default; }
+
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+  margin-top: 16px;
+  padding: 0;
+}
+
+.carousel-indicators li {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-indicators li.active {
+  background: #bf1823;
+  transform: scale(1.2);
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .carousel-page { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .carousel-page { grid-template-columns: repeat(1, 1fr); }
+}
+
+/* BUSCADOR GENERAL */
+.search-general,
+.search-patente {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #b2b1b2;
+  border-radius: 16px;
+  height: 40px;
+  transition: border-color 0.2s ease;
+  overflow: hidden;
+  padding: 0 40px 0 12px;
+  
+}
+.search-general:focus-within,
+.search-patente:focus-within {
+  border-color: #575657;
+}
+.input-general,
+.input-patente {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  color: #252425;
+  background: transparent;
+
+  
+  height: 100%;
+}
+.btn-search-general,
+.btn-search-patente {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  color: #575657;
+  height: 20px;
+  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+.btn-search-general img,
+.btn-search-general svg,
+.btn-search-patente img,
+.btn-search-patente svg {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+.btn-search-general:hover,
+.btn-search-patente:hover {
+  color: #3e3d3e;
+}
+
+
+
+/* TARJETAS DE VEHÍCULO */
+.vehicle-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    aspect-ratio: 1/1;
+    padding: 10px;
+    transition: 0.3s ease;
+}
+.vehicle-card:hover {
+  transform: translateY(-8px) scale(1.03); /* levanta y hace un zoom sutil */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15); /* sombra más intensa */
+}
+.vehicle-card .vehicle-img {
+  width: 100%;
+  height: 60%;
+  object-fit: contain;
+  margin-bottom: 8px;
+
+  /* CENTRADO PERFECTO */
+  display: block;
+  margin: 0 auto;              /* centra horizontalmente */
+  align-self: center;          /* refuerzo de centrado dentro del flex */
+  
+}
+
+.vehicle-card .vehicle-brand {
+  max-height: 40px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+.vehicle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.vehicle-model {
+    margin-top: 8px;
+    text-align: center;
+    font-weight: 600;
+
+  color: #252425;
+}
+
+.vehicle-card .model span {
+  font-weight: normal;      /* Nombre del conductor normal */
+}
+
+.vehicle-card .model {
+  text-align: center;       /* Centra el texto completo */
+  font-size: 14px;
+  margin: 10px 0 0;
+  line-height: 1.2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* Centrado extra */
+}
+.vehicle-card .model strong,
+.vehicle-card .model b {
+  font-weight: 700;         /* Patente en bold */
+}
+.vehicle-card:hover .vehicle-model,
+.vehicle-card:hover .model {
+  color: #bf1823; /* resalta el texto */
+}
+.vehicle-header:has(.vehicle-brand) {
+  justify-content: space-between;
+}
+.vehicle-header:not(:has(.vehicle-brand)) {
+  justify-content: flex-start;
+}
+.vehicle-card.placeholder {
+    visibility: hidden;     /* No se ve */
+    pointer-events: none;   /* No se puede clickear */
+    box-shadow: none !important;
+    background: transparent !important;
+}
+.vehicle-year {
+  opacity: 0; /* invisible pero sigue ocupando espacio y accesible */
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+/* Título */
+.vehicle-model {
+    margin-top: 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+
+
+
+
+
+/* === PANEL LATERAL === */
+.filtros-panel {
+  width: 340px;
+  max-width: 95vw;
+  height: 100%;
+  background: #fff;
+  padding: 24px;
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+justify-content: flex-start;
+position: relative;
+padding-bottom: 80px; /* deja espacio visual antes del botón */
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.filtros-panel.panel--open {
+  transform: translateX(0);
+}
+
+
+
+.filtros-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 10;
+    justify-content: space-between; /* Distribuye contenido */
+}
+
+.filtros-header h2 {
+  font-size: 16px;           /* Igual al de "Mis flotas" */
+  font-weight: 600;
+  color: #252425;
+  margin: 0;
+}
+
+.filtros-tags {
+  margin-bottom: 24px; /* separación entre las pastillas y la primera categoría */
+}
+
+/* Espaciado entre cada bloque de sección */
+.filtros-section {
+  margin-bottom: 16px; /* espacio uniforme entre secciones */
+}
+
+
+.aplicar-filtros {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  margin-top: auto;
+}
+/* === BOTÓN CERRAR === */
+.close-filtros {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #252425;
+  transition: color 0.2s ease;
+}
+.close-filtros:hover {
+  color: #BF1823;
+}
+
+/* === ACORDEÓN === */
+.section-toggle {
+  background: none;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #252425;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  transition: color 0.2s ease;
+}
+
+.section-toggle:hover {
+  color: #BF1823;
+}
+
+.section-content {
+  max-height: 300px;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 4px;
+}
+
+.section-content.collapsed {
+  max-height: 0;
+}
+
+/* Scroll interno para marcas */
+.filtros-scroll {
+  max-height: 140px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.filtros-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.filtros-scroll::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+/* === TAGS DE FILTROS SELECCIONADOS === */
+.filtros-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  background: #BF1823;
+  color: #fff;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tag button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 2px;
+  line-height: 1;
+}
+.tag button:hover {
+  color: #ddd;
+}
+
+
+
+
+
+
+
+
+
+/* ===== RESPONSIVIDAD ===== */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 80px;
+    align-items: center;
+  }
+
+  .sidebar .logo img {
+    width: 48px;
+    margin: 16px 0;
+  }
+
+  .menu a span,
+  .user-info,
+  .search-container input {
+    display: none;
+  }
+
+  .search-container .search-icon {
+    right: 50%;
+    transform: translate(50%, -50%);
+  }
+
+}
+
+.banner-large {
+  width: 984px;
+  height: 406px;
+  display: block;
+  object-fit: cover; /* Ajusta la imagen al contenedor sin deformarla */
+  margin: 0 auto;    /* Centra la imagen horizontalmente */
+}
+
+/* Contenedor principal del carrusel */
+.banner-carousel-single {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 24px; /* 🔹 margen interno izquierdo y derecho dentro del main */
+  box-sizing: border-box;
+}
+
+/* Viewport: define el área visible del carrusel */
+.banner-viewport-single {
+  width: 100%;
+  aspect-ratio: 984 / 406; /* 🔹 mantiene la proporción original del banner */
+  overflow: hidden;
+  border-radius: 16px;
+  position: relative;
+}
+
+/* Track: todas las slides en una sola línea */
+.banner-track-single {
+  display: flex;
+  transition: transform 0.3s ease-in-out;
+  width: 100%;
+}
+
+/* Cada slide ocupa todo el ancho del viewport */
+.banner-slide-single {
+  flex: 0 0 100%;
+}
+
+/* Imagen del banner */
+.banner-item-single {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* Flechas del banner */
+.banner-btn-single {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #BF1823;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.3s ease;
+}
+
+.banner-btn-single.prev {
+  left: -10px;
+}
+
+.banner-btn-single.next {
+  right: -10px;
+}
+
+.banner-btn-single:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+
+
+/* Indicadores */
+.banner-indicators-single {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.banner-indicators-single li {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.banner-indicators-single li.active {
+  background: #BF1823;
+  transform: scale(1.2);
+}
+
+/* 🔹 Responsive */
+@media (max-width: 768px) {
+  .banner-carousel-single {
+    padding: 0 16px;
+  }
+
+  .banner-btn-single.prev { left: 12px; }
+  .banner-btn-single.next { right: 12px; }
+}
+
+/* Estructura general */
+.fleet-section {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+/* Título */
+.fleet-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 32px 24px 12px;
+  color: #1E1E1E;
+}
+
+/* Contenedor del carrusel: permite que las flechas sobresalgan */
+.fleet-carousel {
+  position: relative;
+  overflow: visible; /* IMPORTANTE: permite que las flechas no sean recortadas */
+  width: calc(100% - 48px); /* considerando márgenes internos de 24px a cada lado */
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 0; 
+}
+
+/* Viewport: área visible que sí oculta el track */
+.fleet-viewport {
+  overflow: hidden;
+  border-radius: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Track: fila de slides que se moverá con transform */
+.fleet-track {
+  display: flex;
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+/* Cada slide */
+.fleet-slide {
+  flex: 0 0 50%; /* 2 por vista */
+  box-sizing: border-box;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Imagen dentro del slide SIN recorte */
+.fleet-slide img {
+  width: 100%;
+  height: auto;
+  object-fit: contain; /* 🔹 Muestra la imagen completa sin recortar */
+  display: block;
+  border-radius: 16px;
+  background-color: #f5f5f5; /* opcional: color de fondo si sobra espacio */
+}
+
+
+/* Flechas: mantenemos estilo similar al tuyo (ajusta si ya tienes .carousel-btn) */
+.fleet-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #BF1823;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Colocación fuera del contenedor para que no queden cortadas */
+.fleet-btn.prev { left: -20px; }
+.fleet-btn.next { right: -20px; }
+
+.fleet-btn:disabled { opacity: 0.3; cursor: default; }
+
+/* Indicadores */
+.fleet-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.fleet-indicators li {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.fleet-indicators li.active {
+  background: #BF1823;
+  transform: scale(1.2);
+}
+
+/* Responsive: 1 imagen por vista en pantallas pequeñas */
+@media (max-width: 700px) {
+  .fleet-carousel {
+    width: calc(100% - 32px); /* padding interno reducido en móvil */
+  }
+
+  .fleet-slide {
+    flex: 0 0 100%; /* 1 por vista */
+    padding: 6px 0;
+  }
+
+  .fleet-slide img {
+    height: 180px;
+  }
+
+  .fleet-btn.prev { left: 6px; }  /* coloca las flechas dentro pero visible en móvil */
+  .fleet-btn.next { right: 6px; }
+}
+
+
+/* Responsive */
+@media (max-width: 700px) {
+  .fleet-track img {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+/* Estructura general */
+
+
+main {
+  padding: 24px;
+}
+
+/* Contenedor principal */
+.listado-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.10);
+}
+
+.listado-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  background-color: #f5f6fa;
+  border-radius: 8px;
+  font-family: "Poppins", sans-serif;
+}
+
+.listado-acciones {
+  flex: 1;
+}
+
+.listado-info {
+  flex: 2;
+  text-align: center;
+}
+
+.listado-controles {
+  flex: 1;
+  text-align: right;
+}
+
+
+
+.listado-filtrar:hover,
+.listado-solicitar:hover {
+  text-decoration: underline;
+}
+
+/* contenedor general */
+.pendientes-scroll {
+  width: 100%;
+  max-height: 300px; /* AJUSTA EL ALTO A TU GUSTO */
+  overflow: hidden;
+  position: relative;
+}
+
+/* que el THEAD quede arriba y no se mueva */
+.pendientes-scroll thead {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 2;
+}
+
+/* scroll SOLO en el cuerpo de la tabla */
+.pendientes-scroll tbody {
+  display: block;
+  max-height: 260px; /* un poco menos que el contenedor */
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* que el thead mantenga ancho */
+.pendientes-scroll thead tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* que el tbody mantenga ancho */
+.pendientes-scroll tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* Tabla / Lista */
+.listado-tabla {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 2px solid #BF1823;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Encabezado */
+.listado-encabezado,
+.listado-fila {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr 1fr;
+  padding: 12px 16px;
+  align-items: center;
+}
+
+.listado-encabezado {
+  background: #f4f4f4;
+  font-weight: bold;
+}
+
+/* Filas */
+.listado-fila:nth-child(even) {
+  background: #fafafa;
+}
+
+.listado-fila:hover {
+  background: #f0f0f0;
+}
+
+/* Enlaces de repuestos */
+.repuesto-link {
+  color: #BF1823;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.repuesto-link:hover {
+  text-decoration: underline;
+}
+
+/* Paginación inferior */
+.listado-paginacion-controles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.page-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #BF1823;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .listado-encabezado,
+  .listado-fila {
+    grid-template-columns: 1fr 1.5fr 1fr 1fr 1fr;
+    font-size: 13px;
+  }
+  .listado-filtrar, .listado-solicitar {
+    padding: 6px 10px;
+  }
+}
+
+
+
+
+
+
+
+/* Contenedor principal flex */
+.filtros-main {
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  overflow:hidden;
+}
+
+.filtros-tags { margin-bottom:8px; display:flex; flex-wrap:wrap; gap:6px; }
+
+.filtros-content {
+  flex:1;
+  overflow-y:auto;
+  padding:0 16px;
+}
+
+.filtros-section { margin-bottom:16px; }
+.section-toggle {
+  background:none;
+  border:none;
+  font-size:15px;
+  font-weight:600;
+  color:#252425;
+  cursor:pointer;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:4px 0;
+}
+.section-toggle:hover { color:#BF1823; }
+.section-content { display:flex; flex-direction:column; gap:4px; padding-left:4px; }
+.section-content.collapsed { max-height:0; }
+.filtros-scroll { max-height:140px; overflow-y:auto; padding-right:6px; }
+.filtros-scroll::-webkit-scrollbar { width:6px; }
+.filtros-scroll::-webkit-scrollbar-thumb { background:#ccc; border-radius:3px; }
+
+
+
+/* Footer fijo abajo, fuera del scroll */
+.filtros-footer-container {
+  flex-shrink:0;
+  padding:8px 12px;
+  background:#fff;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
+.aplicar-filtros {
+  width: 90%;          /* un poco más chico que el contenedor */
+  max-width: 300px;    /* opcional, para no exceder un tamaño */
+  margin: 0 auto;      /* centrado horizontal */
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 16px;
+  border: none;
+  background: #BF1823;
+  color: #fff;
+  cursor: pointer;
+  display: block;
+}
+.aplicar-filtros:hover { background: #a3131e; }
+
+
+/* ESTADO DE LA CUENTA */
+
+
+/* GRID PRINCIPAL */
+main.dashboard{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-auto-rows:min-content;
+  gap:32px;
+}
+
+
+
+
+
+.section-header h2{
+  font-size:18px;
+  font-weight:600;
+}
+
+/* CALENDARIOS */
+input[type=date]{
+  border:1px solid #B2B1B2;
+  border-radius:16px;
+  padding:6px 10px;
+  font-size:14px;
+  margin-right:8px;
+}
+
+.calendar-container{margin-bottom:16px;}
+
+/* TABLAS */
+.listado-tabla{overflow-x:auto;}
+.mis-facturas .listado-tabla{
+  max-height:520px;
+  overflow-y:auto;
+  margin-top:12px;
+}
+.facturas-pendientes .listado-tabla{
+  max-height:250px;
+  overflow-y:auto;
+  margin-top:32px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+th,td{
+  padding:8px;
+  text-align:left;
+  border-bottom:1px solid #ddd;
+  font-size:14px;
+}
+th{
+  background:#f9f9f9;
+  font-weight:600;
+  position:sticky;
+  top:0;
+}
+
+/* Botones sin fondo */
+.action-btn{
+  background:none;
+  border:none;
+  cursor:pointer;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.action-btn img{
+  width:16px;
+  height:16px;
+}
+
+/* GRÁFICO */
+.chart-container{margin-top:12px;}
+.total-container{margin-top:12px;font-weight:600;font-size:16px;}
+
+/* SELECTOR DE TABS */
+.selector-tabs{
+  display:flex;
+  gap:12px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+
+.selector-tab{
+  padding:10px 18px;
+  background:#eee;
+  border-radius:16px;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:600;
+  transition:0.2s;
+}
+
+.selector-tab.active{
+  background:#BF1823;
+  color:#fff;
+}
+
+/* TARJETAS */
+.cards-container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:16px;
+}
+
+.product-card{
+  width:calc(33% - 12px);
+  min-width:120px;
+  aspect-ratio:1 / 1; /* ← NUEVO: mantiene proporción perfecta */
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+}
+
+.product-card img.main{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.product-card img.logo{
+  position:absolute;
+  bottom:4px;
+  left:4px;
+  width:24px;
+  height:24px;
+  border-radius:8px;
+  background:#fff;
+  padding:2px;
+  object-fit:contain;
+}
+.product-card .patente{
+  position:absolute;
+  bottom:4px;
+  right:4px;
+  background:rgba(0,0,0,0.6);
+  padding:2px 4px;
+  font-size:11px;
+  border-radius:8px;
+  color:#fff;
+}
+
+/* ================
+   RESPONSIVE FIX
+===================*/
+
+/* 1) Tablet → 1100px */
+@media(max-width:1100px){
+  main.dashboard{
+    grid-template-columns:1fr;
+  }
+}
+
+/* 2) Medium → 900px */
+@media(max-width:900px){
+  .product-card{
+    width:calc(50% - 12px); /* 2 por fila */
+  }
+  input[type=date]{
+    margin-bottom:6px;
+    display:block;
+  }
+}
+
+/* 3) Mobile → 600px */
+@media(max-width:600px){
+
+  section{padding:14px;}
+  .product-card{
+    width:100%; /* 1 por fila */
+  }
+  table th,table td{
+    font-size:12px;
+    padding:6px;
+  }
+  .selector-tabs{
+    gap:8px;
+  }
+  .selector-tab{
+    padding:8px 14px;
+    font-size:13px;
+  }
+}
+
+/* 4) FIX: al volver al 100% que NO quede pegado */
+@media(min-width:901px){
+  .product-card{
+    width:calc(33% - 12px);
+  }
+}
+
+
+/* MAIN CONTENT */
+
+.page-container{
+  background:var(--color-white);
+  border-radius:16px;
+  padding:24px;
+  box-shadow: var(--shadow);
+}
+
+
+
+
+
+
+
+
+
+/* =========================== ESTILOS DE "MIS COMPRAS" =========================== */
+.purchases-section { margin-top: 10px; }
+.purchase-date {
+  font-size: 18px;
+  font-weight: 600;
+  color: #252425;
+  margin-bottom: 12px;
+  margin-top: 28px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding-top: 12px;
+}
+.purchase-card {
+  background: #F5F5F5;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.purchase-info { display: flex; align-items: center; gap: 14px; }
+.purchase-img { width: 84px; height: 84px; border-radius: 8px; object-fit: contain; background: var(--color-white); padding: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.purchase-text { display: flex; flex-direction: column; gap: 6px; }
+.purchase-text h4 { margin: 0; font-size: 14px; font-weight: 600; color: #252425; }
+.purchase-status {
+  font-size: 13px;
+  color: var(--text-muted);
+  display: inline-flex;   /* evita que se corte */
+  gap: 8px;
+  align-items: center;
+  flex-wrap: nowrap;      /* mantiene todo en una sola línea */
+  white-space: nowrap;    /* evita saltos raros */
+}
+
+.purchase-status .status-badge {
+  font-weight: 700;
+  color: var(--color-red);
+  text-transform: none;
+  white-space: nowrap;    /* evita cortes dentro del badge */
+}
+
+.purchase-actions { display: flex; flex-direction: column; gap: 10px; min-width: 190px; align-items: flex-end;   width: 100%;align-items: flex-end;}
+
+@media (max-width: 800px){
+  .purchase-actions { min-width: 140px; align-items: flex-end; }
+  .purchase-img { width:72px; height:72px; }
+}
+.ver-mas-container { display:flex; justify-content:center; margin-top:18px; }
+.no-more-msg { text-align:center; margin-top:12px; font-size:14px; color:var(--text-muted); font-style:italic; }
+ 
+/* CONTENEDOR ESPECIAL PARA LAS 4 SECCIONES */
+.dashboard section.estado-box {
+  background: #fff !important;
+  border-radius: 16px !important;
+  padding: 25px !important;
+ 
+  margin-bottom: 32px !important;
+    /* Asegura que sea una caja real */
+  display: block !important;
+  position: relative !important;
+  overflow: visible !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.10);
+}
+
+
+/* ======================================
+   OVERLAY NUEVA FLOTA
+====================================== */
+.overlay-flota {
+  display: none; /* inicia oculto */
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(1px);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* ======================================
+   TARJETA MODAL
+====================================== */
+.modal-flota {
+  background: #fff;
+  width: 480px;
+  max-width: 90%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  animation: fadeIn 0.25s ease;
+}
+
+/* ======================================
+   HEADER
+====================================== */
+.modal-flota-header {
+  background: #575657;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+}
+
+.modal-flota-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.close-flota-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* ======================================
+   BODY
+====================================== */
+.modal-flota-body {
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ======================================
+   DROPZONE
+====================================== */
+.dropzone {
+  border: 2px dashed #ccc;
+  border-radius: 16px;
+  padding: 30px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.dropzone.active {
+  border-color: #575657;
+}
+
+.dropzone img {
+  width: 40px;
+  margin-bottom: 10px;
+}
+
+/* Nombre del archivo subido en dropzone */
+.nf-file-name {
+  font-size: 13px;
+  color: #575657;
+  min-height: 18px;
+  margin-top: 16px; /* Espacio de 16px desde el dropzone */
+}
+
+/* Botones dentro del modal-flota */
+.modal-flota-body .btn-primary,
+.modal-flota-body .btn-secondary {
+  width: 100%;            /* Ocupa todo el ancho del contenedor padre */
+  max-width: 100%;        /* No excede el ancho del contenedor */
+  padding: 12px 20px;     /* Espacio interno */
+  box-sizing: border-box; /* Incluye padding dentro del ancho */
+  display: block;         /* Cada botón en su línea */
+  text-align: center;     /* Centra el texto */
+  border-radius: 16px;    /* Bordes redondeados */
+  font-size: 14px;        /* Tamaño de fuente 14px */
+  font-weight: 500;       /* Opcional, para que se vea consistente */
+}
+
+
+
+/* ======================================
+   ANIMACIÓN
+====================================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Contenedor principal */ .main-content { margin-left: 260px; /* ancho sidebar */ padding: 16px; font-family: 'Poppins', sans-serif; } /* Flotas Container */ .flotas-container { max-width: 1200px; margin: 0 auto; padding: 16px 0; } /* Tarjeta de página */ .pagina-container { border: none; /* quita el outline/borde */ border-radius: 8px; padding: 16px; background-color: #fff; } /* Contenedor superior oscuro */ .top-bar { background-color: #575657; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-radius: 8px 8px 0 0; } /* Página header */ .pagina-header { display: flex; justify-content: space-between; align-items: center; color: #FFFFFF; } /* Listados */ .listados-row { display: flex; gap: 16px; flex-wrap: wrap; border-top: 1px solid #ccc; padding-top: 16px; } .listado { flex: 1; min-width: 280px; border-right: 1px solid #eee; padding-right: 16px; } .listado:last-child { border-right: none; } .listado label { display: block; font-weight: bold; margin-top: 12px; color: #575657; } .listado select, .listado input { width: 100%; padding: 6px 8px; margin-top: 4px; border-radius: 4px; border: 1px solid #ccc; } /* Botón "Agregar nueva página" */
+.btn-text-page { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px; color: #FFFFFF; display: inline-flex; align-items: center; gap: 8px; background: none; border: none; cursor: pointer; padding: 6px 8px; } .btn-text-page img { width: 20px; height: 20px; object-fit: contain; } .btn-text-page:hover { color: #FFFFFF; font-weight: 600; } /* Paginación */ .pagina-indicator button { background: none; border: none; cursor: pointer; margin: 0 4px; color: #FFFFFF; } .page-info { color: #FFFFFF; font-family: 'Poppins', sans-serif; font-size: 14px; }
+
+
+/* Contenedor de totales + acción */
+.flotas-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 210px; /* padding izquierdo y derecho */
+  margin-top: 16px;
+}
+
+
+/* Totales estilo simple */
+.flotas-footer .totales {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Botón Crear Flota con signo + */
+#crear-flota {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#crear-flota img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Modal general */
+.flota-modal {
+  display: none; /* oculto por defecto */
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: inherit;
+}
+
+/* Contenido del modal */
+.flota-modal-content {
+  background-color: #fff;
+  border-radius: 16px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+/* Header */
+.flota-modal-header {
+   background: #575657;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+}
+
+.flota-modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.flota-close-btn {
+   background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Body */
+.flota-modal-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flota-input-text {
+  padding: 8px;
+  font-size: 14px;
+  border-radius: 16px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+  margin-bottom: 8px;
+}
+
+.flota-btn-submit {
+  background-color: #575657;
+  color: #fff;
+  padding: 8px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.flota-btn-submit:hover {
+  background-color: #444;
+}
+
+
+
+/* === GRID RESPONSIVO === */
+.vehiculos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  padding: 16px 0;
+  max-height: calc(5 * 200px); /* Máximo 5 filas */
+  overflow-y: auto;
+}
+
+/* Responsive: en pantallas más pequeñas se ajusta automáticamente */
+@media (max-width: 900px) {
+  .vehiculos-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+  }
+}
+
+@media (max-width: 600px) {
+  .vehiculos-grid {
+    grid-template-columns: 1fr; /* 1 columna */
+  }
+}
+
+/* ===== TARJETA ===== */
+.vehiculo-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  overflow: visible; /* <- CAMBIO para que el tooltip no se corte */
+  
+  /* ANCHO FIJO REAL */
+  width: 360px;       /* Ajusta este valor al tamaño real que deseas */
+  flex-shrink: 0;     /* Evita que el grid la achique */
+}
+    /* -------- IMAGEN + ESTRELLA -------- */
+/* === Tamaño fijo REAL del contenedor de imagen === */
+.vehiculo-img {
+  position: relative;
+  width: 160px;          /* <-- tamaño fijo */
+  height: 160px;         /* <-- tamaño fijo */
+  border-radius: 16px;
+  overflow: hidden;
+  background: transparent;
+  flex-shrink: 0;        /* Nunca crece */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+    /* Sombra para dar profundidad */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.10);
+}
+
+
+
+.vehiculo-foto {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;    /* Se ajusta sin recortar */
+  object-position: center;
+  display: block;
+  background: transparent;
+}
+
+.vehiculo-fav {
+  width: 24px;
+  height: 24px;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* 🌟 ESTILOS CLAVE: DEFINICIÓN DEL OUTLINE Y RELLENO 🌟 */
+
+/* 1. ESTADO POR DEFECTO (Outline) */
+.vehiculo-fav path {
+    /* El path interior por defecto tiene borde gris y no tiene relleno */
+    stroke: #AAAAAA; 
+    fill: none;
+    transition: all 0.2s ease; 
+}
+
+/* 2. ESTADO ACTIVO (Relleno) */
+.vehiculo-fav.active path {
+    /* Cuando el SVG tiene la clase 'active', aplicamos relleno y color de borde */
+    fill: #BF1823; /* Color de relleno de la estrella */
+    stroke: #BF1823; /* Color del borde, igual al relleno para que se vea sólido */
+}
+/* Contenedor de info */
+.vehiculo-info {
+  display: flex;
+  flex-direction: column;    /* apilar texto y botón verticalmente */
+  justify-content: center;   /* centrar info verticalmente respecto a la imagen */
+  gap: 4px;
+  text-align: left;          /* texto a la izquierda */
+}
+
+/* === NOMBRE VEHÍCULO (2 líneas + ...) === */
+/* === NOMBRE VEHÍCULO: 2 líneas con "..." === */
+/* NOMBRE DEL VEHÍCULO: 2 líneas + "..." (todo en px) */
+.vehiculo-nombre {
+    font-weight: 600;
+    font-size: 16px;
+
+    /* layout para clamp de WebKit */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;     /* máximo 2 líneas (webkit) */
+    line-clamp: 2;
+
+    /* NO usar la propiedad estándar "line-clamp" para evitar warnings */
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    /* line-height y altura en px (solo pixeles) */
+    line-height: 16px;   /* altura linea exacta en px */
+    max-height: 32px;    /* 2 * 16px */
+
+    position: relative;
+    cursor: default;
+    z-index: 20;
+}
+
+/* TOOLTIP simple basado en ::after (aparece arriba del nombre) */
+.vehiculo-nombre:hover::after {
+    content: attr(data-fulltext); /* requiere que JS ponga data-fulltext */
+    position: absolute;
+    left: 0px;
+    bottom: 100%;
+    transform: translateY(-8px);
+
+    background: #252425;
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    font-size: 12px;
+    line-height: 14px;
+    z-index: 9999;
+    box-shadow: 0px 6px 12px rgba(0,0,0,0.22);
+    pointer-events: none;
+    /* asegurar que el tooltip no empuje el layout */
+    display: inline-block;
+    max-width: 520px; /* si el nombre es muy largo, limita el ancho del tooltip */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Si quieres que además muestre cursor ayuda */
+.vehiculo-nombre[title] { cursor: help; }
+
+
+.vehiculo-ano{
+  display: block;
+  font-size: 12px;
+  color: #555;
+}
+
+.vehiculo-patente {
+  display: block;
+  font-size: 12px;
+  color: #555;
+}
+
+
+    /* -------- BOTÓN EDITAR -------- */
+    .btn-editar-vehiculo img {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* -------- PAGINACIÓN -------- */
+    .pagina-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pagina-prev,
+    .pagina-next {
+      border: none;
+      background: transparent;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .pagina-info {
+      color: white;
+      font-weight: 500;
+    }
+
+    .btn-secondary-fixed {
+  min-width: 150px; /* puedes subirlo a 130, 140 o 150 si quieres más largo */
+  white-space: nowrap; /* evita salto de línea */
+  justify-content: center; /* asegura centrado */
+  flex-shrink: 0; /* evita que se haga pequeño */
+}
+
+.btn-text-white {
+  background: none;
+  border: none;
+  color: #FFFFFF;              /* TEXTO BLANCO */
+  padding: 6px 8px;
+  font-weight: 500;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+    font-family: "Poppins", sans-serif; /* TIPOGRAFÍA */
+}
+
+/* Si quieres que los íconos dentro del botón también se vean en blanco */
+.btn-text-white img {
+  filter: brightness(0) invert(1);
+}
+
+/* === BUSCADOR HEADER === */
+.search-header {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #b2b1b2;
+  border-radius: 16px;
+  padding: 0 40px 0 12px;
+  height: 40px;
+  position: relative;
+  width: 260px;       /* Ajusta a tu gusto */
+  flex-shrink: 0;     /* No permite que el buscador aplaste otros elementos */
+}
+
+.search-header-input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  color: #252425;
+  background: transparent;
+  font-family: "Poppins", sans-serif;
+}
+
+.search-header-icon {
+  position: absolute;
+  right: 12px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.search-header:focus-within {
+  border-color: #575657;
+}
+/* ===== ESTILOS DEL MODAL EDICIÓN (UNIQUE) ===== */
+.overlay-editar-unique {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(2px);
+  justify-content: center;
+  align-items: center;
+  z-index: 11000;
+  padding: 16px;
+}
+.overlay-editar-unique.is-visible { display:flex; }
+.overlay-editar-unique[aria-hidden="false"] {
+    display: flex !important;
+}
+.modal-editar-unique {
+  width: 700px;       /* reducido para no quedar tan grande */
+  max-width: 100%;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+}
+
+
+.modal-editar-header-unique {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 14px 18px;
+  background: #575657;
+  color: #fff;
+}
+.modal-editar-title-unique { font-size: 18px; font-weight: 600; }
+.modal-editar-close-unique { background:none; border:none; color:#fff; font-size:20px; cursor:pointer; padding:6px; }
+
+/* BODY layout */
+.modal-editar-body-unique {
+  display:flex;
+  gap: 20px;
+  padding: 18px;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+/* LEFT column */
+.modal-left-col-unique {
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  position: relative; /* necesario para ubicar favoritos */
+}
+
+
+/* eliminar button */
+.btn-delete-vehiculo-unique {
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  justify-content:center;
+  background: var(--color-white);
+  color: var(--color-red);
+  border:1.5px solid var(--color-red);
+  padding:8px 16px;
+  border-radius:16px;
+  font-weight:600;
+  font-size:14px;
+  font-family: "Poppins", sans-serif;
+  cursor:pointer;
+}
+.btn-delete-vehiculo-unique img { width:18px; height:18px; object-fit:contain; }
+
+/* imagen cuadrada usando padding trick para mantener proporción */
+.modal-vehiculo-img-unique {
+  position: relative;
+  width: 100%;
+  padding-top: 100%; /* cuadrado */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  background: transparent;
+}
+
+/* foto dentro (absolute) */
+.modal-vehiculo-foto-unique {
+  position:absolute;
+  inset: 0;
+  width:100%;
+  height:100%;
+  object-fit: contain;
+  display:block;
+  background: transparent;
+}
+
+/* logo dentro imagen (top-left) */
+.modal-vehiculo-logo-unique {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 24px;
+  height: 24px;
+  z-index: 5;
+}
+
+/* FAVORITOS AL LADO DEL TEXTO */
+.modal-fav-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end; /* alineado a la derecha */
+  width: 100%;
+  cursor: pointer;
+  margin-bottom: -4px; /* para acercarlo un poco al bloque de la imagen */
+}
+.modal-fav-container svg {
+  width: 24px;
+  height: 24px;
+}
+
+.modal-fav-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #252425;
+}
+
+/* RIGHT column */
+.modal-right-col-unique {
+  flex: 1;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* form rows (inputs más cortos y mitad de ancho) */
+.modal-form-block-unique {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+.modal-form-row-unique {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-form-row-unique label {
+  font-weight: 600;
+  font-size: 13px;
+  color: #252425;
+  margin-bottom: 4px;
+  display: block;
+}
+
+
+.modal-form-row-unique input,
+.modal-form-row-unique select {
+  height: 35px;           /* más cortos */
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 12px;
+  font-family: "Poppins", sans-serif;
+  width: 88%;             /* mitad de ancho */
+  box-sizing: border-box;
+}
+
+/* actions alineados con inputs */
+.modal-actions-unique {
+  display:flex;
+  gap: 8px;
+  margin-top:8px;
+  align-items: center;       /* alinea verticalmente con inputs */
+  justify-content: flex-start; /* botones empiezan en mismo eje que inputs */
+}
+.btn-primary.modal-guardar-unique {
+  height: auto;          /* mantiene altura original */
+  padding: 8px 16px;     /* altura original */
+  font-size: 14px;
+}
+.btn-secondary.modal-cancelar-unique {
+  height: auto;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+/* Contenedor del input dentro de la imagen */
+.input-conductor-container {
+  position: absolute;
+  bottom: 12px;           /* distancia desde la parte inferior */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;             /* ancho relativo al contenedor de la imagen */
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* Input dentro de la imagen */
+.input-asignar-conductor {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 13px;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.9); /* ligero fondo semitransparente */
+  color: #252425;
+}
+
+.input-asignar-conductor::placeholder {
+  color: #888888;
+  font-weight: 500;
+}
+
+/* 3. RESPONSIVE DEL HEADER DEL LISTADO */
+@media (max-width: 900px) {
+  .pagina-header {
+    grid-template-columns: 1fr auto; 
+    grid-template-rows: auto auto; 
+    gap: 12px;
+  }
+  .search-header { order: 1; grid-column: 1 / 3; } /* Buscador arriba, full width */
+  .btn-text-white { order: 2; grid-column: 2 / 3; justify-self: end;} /* Filtrar a la derecha */
+  .btn-text-page { order: 3; grid-column: 1 / 2; } /* Agregar a la izquierda */
+  .vehiculos-count { order: 4; grid-column: 1 / 2; } /* Conteo a la izquierda */
+  .pagina-indicator { order: 5; grid-column: 2 / 3; justify-self: end; } /* Paginación a la derecha */
+}
+@media (max-width: 600px) {
+    .pagina-header {
+        grid-template-columns: 1fr; 
+        grid-template-rows: auto auto auto auto auto;
+    }
+    .search-header { order: 1; grid-column: 1 / 2; }
+    .btn-text-page { order: 2; grid-column: 1 / 2; }
+    .btn-text-white { order: 3; grid-column: 1 / 2; }
+    .vehiculos-count { order: 4; grid-column: 1 / 2; }
+    .pagina-indicator { order: 5; grid-column: 1 / 2; justify-self: start; }
+}
+
+/* Variante específica para Agregar vehículo en edición de flota */
+.btn-text-page-flota {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500; /* siempre normal, incluso en hover */
+  font-size: 13px;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 8px;
+}
+
+/* Hover sin bold */
+.btn-text-page-flota:hover {
+  font-weight: 500; /* no cambia al pasar el mouse */
+  color: #FFFFFF; /* puedes cambiar color si quieres efecto hover */
+  opacity: 0.8; /* ejemplo de efecto hover visual */
+}
+
+.modal-logo-marca {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 48px;
+    height: 48px;
+    z-index: 2;
+    object-fit: contain;
+    pointer-events: none; /* opcional: evita clic accidental */
+}
+/* contenedor */
+.model {
+    margin-top: 2px; /* o lo que quieras */
+    font-size: 14px; /* tamaño general */
+}
+
+/* patente */
+.model .patente-text {
+    font-weight: normal;
+    font-size: 14px;
+    margin-right: 4px;
+}
+
+/* conductor */
+.model .conductor-text {
+    font-weight: 600;   /* bold */
+    font-size: 13px;    /* más chico si quieres */
+    color: #cc0000;     /* rojo si quieres */
+}
+.overlay-flota[aria-hidden="false"] {
+  display: flex !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.overlay-flota[aria-hidden="true"] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.listado-flota {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    margin-top: 30px;
+}
+
+/* === PAGINACIÓN MODAL === */
+.pagina-container-modal {
+  background: #fff;
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+.btn-add-page-modal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.pagina-info-modal {
+  font-weight: 600;
+}
+
+/* CONTENEDOR PRINCIPAL DE LA MODAL */
+.modal-flota-body {
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px;
+}
+
+
+/* Contenedor donde están los 3 listados */
+.modal-listados-row {
+  display: flex;
+  flex-direction: row;      /* 🔥 HORIZONTAL */
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;                /* 🔥 SEPARACIÓN DE 24px */
+  width: 100%;
+    min-width: 0;  /* 🔥 EVITA QUE SOBRE ANCHO Y SE ROMPA LA MODAL */
+}
+
+/* Cada listado individual */
+.listado-modal {
+  flex: 1 1 0;
+  min-width: 0;   /* 🔥 CLAVE para que NO desborde */          /* Cada uno ocupa el mismo ancho */
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Select e inputs */
+.listado-modal select,
+.listado-modal input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+
+.btn-disabled {
+  background: #B2B1B2 !important;
+  color: #252425 !important;
+  cursor: not-allowed !important;
+  opacity: .6;
+}
+
+/* ================================
+   MODAL 2 (AGREGAR VEHÍCULOS) — EXCLUSIVA
+   ================================ */
+
+.modal-grande-editar {
+    max-width: 1200px;     /* 🔥 Ancho propio solo para modal 2 */
+    width: 95%;
+    overflow: hidden; /* 🔥 evita que se rompa el carrusel */
+}
+
+/* Cuerpo exclusivo de la segunda modal */
+.modal-grande-editar .modal-flota-body {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 24px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Contenedor general del formulario con 3 listados */
+.modal-grande-editar .modal-listado-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+/* La fila que contiene los 3 listados */
+.modal-grande-editar .modal-listados-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 24px;
+    width: 100%;
+    min-width: 100%;
+}
+
+/* Cada listado dentro de la modal 2 */
+.modal-grande-editar .listado-modal {
+    flex: 1 1 0;
+    min-width: 0;
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.footer-modal-editar {
+    display: flex;
+    justify-content: space-between; /* contador izquierda, botón derecha */
+    align-items: center;            /* alineados verticalmente */
+    width: 100%;
+    margin-top: 16px;
+}
+
+/* 🔥 BOTÓN "Agregar vehículos" — SOLO MODAL EDITAR */
+#overlay-formulario-editar .btn-primary {
+  width: auto !important;   /* deja de ocupar los 100% */
+  padding: 12px 24px;        /* tamaño correcto */
+  min-width: 220px;          /* largo ideal */
+  text-align: center;
+}
+
+/* ==== CARRUSEL DE PÁGINAS EN MODAL 2 ==== */
+.paginas-wrapper-modal {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  overflow: hidden; /* OCULTA las páginas que no están activas */
+  position: relative;
+}
+
+.pagina-container-modal {
+  min-width: 100%;         /* Cada página ocupa todo el ancho */
+  padding: 10px 0;
+  box-sizing: border-box;
+}
+
+
+.listados-row {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+}
+
+.listado-modal {
+  flex: 1;
+}
+
+.info-flota-editar {
+    width: 100%;
+    margin: 8px 0 16px 0;
+    padding: 15px 20px;
+    background: #F5F5F5;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#nombre-flota-actual {
+    font-size: 16px;
+    font-weight: 600;
+    color: #252525;
+}
+
+.btn-eliminar-flota {
+    background: #BF1823;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 16px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-eliminar-flota:hover {
+    background: #D4646C;
+}
+
+.btn-eliminar-flota:active {
+    background:  #881119;
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis compras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<!-- NAV LATERAL -->
+<nav class="sidebar">
+  <div class="logo"><img src="../img/Logo starclutch web.svg" alt="Logo Starclutch"></div>
+  <div class="user-info">
+    <button class="btn-text"><span class="icon-right"><img src="../img/Usuario.svg" alt="Usuario"></span> Hola, <strong>Gonzalo Vidal</strong></button>
+  </div>
+
+  <!-- BUSCADOR GENERAL -->
+  <div class="search-general">
+    <input type="text" placeholder="Búsqueda general" class="input-general">
+    <button class="btn-search-general"><img src="../img/Buscar.svg" alt="Buscar"></button>
+  </div>
+
+  <ul class="menu">
+    <li><a href="../mis flotas/index.html"><img src="../img/Agregar flota.svg" alt="Ver mis flotas"> Mis flotas</a></li>
+    <li><a href="../ofertas exclusivas/index.html" class="active"><span class="icon"><img src="../img/Descuento.svg" alt="Ofertas"></span> Ofertas exclusivas</a></li>
+    <li><a href="../lista de repuestos/index.html"><img src="../img/Productos.svg" alt="Lista de repuestos"> Lista de repuestos</a></li>
+    <li><a href="../estado de la cuenta/index.html"><img src="../img/bill-01 1.svg" alt="Estado de cuenta"> Estado de cuenta</a></li>
+    <li><a href="../mis compras/index.html.html"><img src="../img/miscompras.svg" alt="Mis compras"> Mis compras</a></li>
+  </ul>
+
+  <footer class="sidebar-footer">
+    <a href="https://starclutch.cl/repuestos" target="_blank" rel="noopener noreferrer" class="btn-text footer-link">
+      <span class="icon-left"><img src="../img/Logo SC.svg" alt="Nosotros"></span> Nosotros
+    </a>
+    <p>Starclutch S.p.A<br>© Todos los derechos reservados 2025</p>
+  </footer>
+</nav>
+
+<main class="main-content">
+  <div class="page-container">
+    <header class="main-header">
+      <div class="header-left">
+        <img src="../img/miscompras.svg" alt="Icono Mis compras" class="icono-header">
+        <h1>Mis compras</h1>
+      </div>
+      <div class="header-actions">
+        <button class="btn-text"><span class="icon-left"><img src="../img/info_471662-01 1.svg" alt="Ayuda"></span> Ayuda</button>
+        <button class="btn-text"><span class="icon-left"><img src="../img/carrito.svg" alt="Carrito"></span> Carrito</button>
+        <button class="btn-text"><span class="icon-left"><img src="../img/Alerta.svg" alt="Notificaciones"></span> Notificaciones</button>
+      </div>
+    </header>
+
+    <section class="purchases-section" id="purchasesSection">
+      <div id="purchase-list"></div>
+      <div class="ver-mas-container">
+        <button id="btnVerMas" class="btn-primary">Ver más</button>
+      </div>
+      <div id="noMoreMsg" class="no-more-msg" style="display:none;">No se han encontrado más compras.</div>
+    </section>
+  </div>
+</main>
+
+<script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Flota | StarClutch</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ==== NAV LATERAL ==== -->
+<nav class="sidebar">
+  <div class="logo">
+    <img src="../img/Logo starclutch web.svg" alt="Logo Starclutch">
+  </div>
+  <div class="user-info">
+    <button class="btn-text">
+      <span class="icon-right">
+        <img src="../img/Usuario.svg" alt="Usuario">
+      </span>
+      Hola, <strong>Gonzalo Vidal</strong>
+    </button>
+  </div>
+  <div class="search-general">
+    <input type="text" placeholder="Búsqueda general" class="input-general">
+    <button class="btn-search-general">
+      <img src="../img/Buscar.svg" alt="Buscar">
+    </button>
+  </div>
+  <ul class="menu">
+    <li><a href="../mis flotas/index.html"><img src="../img/Agregar flota.svg" alt="Ver mis flotas"> Mis flotas</a></li>
+    <li><a href="../ofertas exclusivas/index.html" class="active"><span class="icon"><img src="../img/Descuento.svg" alt="Ofertas"></span> Ofertas exclusivas</a></li>
+    <li><a href="../lista de repuestos/index.html"><img src="../img/Productos.svg" alt="Lista de repuestos"> Lista de repuestos</a></li>
+    <li><a href="../estado de la cuenta/index.html"><img src="../img/bill-01 1.svg" alt="Estado de cuenta"> Estado de cuenta</a></li>
+    <li><a href="../mis compras/index.html"><img src="../img/miscompras.svg" alt="Mis compras"> Mis compras</a></li>
+  </ul>
+  <footer class="sidebar-footer">
+    <a href="https://starclutch.cl/repuestos" target="_blank" rel="noopener noreferrer" class="btn-text footer-link">
+      <span class="icon-left"><img src="../img/Logo SC.svg" alt="Nosotros"></span> Nosotros
+    </a>
+    <p>Starclutch S.p.A<br>© Todos los derechos reservados 2025</p>
+  </footer>
+</nav>
+
+<!-- ====== CONTENIDO ====== -->
+<main class="main-content">
+  <div class="page-container">
+
+    <header class="main-header">
+      <div class="header-left"><h1>Editar flota</h1></div>
+
+      <div class="header-actions">
+        <button class="btn-text"><img src="../img/info_471662-01 1.svg" alt=""> Ayuda</button>
+        <button class="btn-text"><img src="../img/carrito.svg" alt=""> Carrito</button>
+        <button class="btn-text"><img src="../img/Alerta.svg" alt=""> Notificaciones</button>
+      </div>
+    </header>
+
+<div class="pagina-header top-bar">
+
+  <!-- Botón agregar -->
+ <button class="btn-text-page-flota" id="btn-agregar-vehiculo-flota">
+  <img src="../img/Signo más.svg">
+  <span>Agregar vehículos</span>
+</button>
+
+
+  <!-- Buscador adaptado al header -->
+  <div class="search-header">
+    <input type="text" class="search-header-input" placeholder="Buscar vehículo...">
+    <img src="../img/Buscar.svg" class="search-header-icon">
+  </div>
+
+  <!-- Texto: vehículos encontrados -->
+  <span class="vehiculos-count">
+    15 vehículos encontrados
+  </span>
+
+  <!-- Indicador de página -->
+  <div class="pagina-indicator">
+    <button class="pagina-prev">&lt;</button>
+    <span class="pagina-info">Página 1 de 3</span>
+    <button class="pagina-next">&gt;</button>
+  </div>
+
+  <!-- Botón Filtrar -->
+  <button id="btn-filtrar-vehiculos" class="btn-text-white">
+    <img src="../img/Filtros.svg" alt="Filtros">
+    Filtrar
+  </button>
+
+</div>
+
+<div id="info-flota-editar" class="info-flota-editar">
+    <h2 id="nombre-flota-actual">Flota seleccionada: …</h2>
+
+    <button id="btn-eliminar-flota" class="btn-eliminar-flota">
+        Eliminar flota
+    </button>
+</div>
+
+
+<div class="vehiculos-grid" id="vehiculosGrid">
+
+  <!-- CONTENEDOR VACÍO DONDE EL JS INSERTA LAS TARJETAS -->
+  <div id="listado-vehiculos-editados" class="listado-flota"></div>
+
+</div>
+
+
+
+
+
+
+
+<!-- MODAL EDITAR VEHÍCULO -->
+<div id="overlay-editar-vehiculo" class="overlay-editar-unique" aria-hidden="true">
+  <div class="modal-editar-unique">
+
+    <!-- HEADER -->
+    <div class="modal-editar-header-unique">
+      <span class="modal-editar-title-unique">Editar vehículo</span>
+      <button id="cerrar-editar-vehiculo" class="modal-editar-close-unique">&times;</button>
+    </div>
+
+    <!-- BODY -->
+    <div class="modal-editar-body-unique">
+
+      <!-- LEFT: IMAGEN + BOTONES -->
+      <div class="modal-left-col-unique">
+
+        <!-- FAVORITOS ARRIBA DE LA IMAGEN -->
+        <div class="modal-fav-container">
+          <span class="modal-fav-text">Agregar a favoritos</span>
+          <!-- ESTRELLA LISTADO -->
+          <svg class="modal-vehiculo-fav-unique" data-state="off" viewBox="0 0 24 24">
+            <path d="M12 17.27L18.18 21 16.54 13.97 
+                     22 9.24l-7.19-.61L12 2 9.19 8.63 
+                     2 9.24l5.46 4.73L5.82 21z" fill="none" stroke="#AAAAAA" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- IMAGEN VEHÍCULO CON INPUT DENTRO -->
+        <div class="modal-vehiculo-img-unique" style="position: relative;">
+          <img src="../img/americano.png" class="modal-vehiculo-foto-unique" alt="Vehículo">
+          <!-- MARCA VEHÍCULO dentro de la imagen -->
+         <img src="../logosvehiculos/agrale.png" alt="Marca" class="modal-logo-marca">
+
+
+          <!-- INPUT ASIGNAR CONDUCTOR centrado abajo -->
+          <div class="input-conductor-container">
+            <input type="text" placeholder="Asignar conductor" class="input-asignar-conductor">
+          </div>
+        </div>
+
+        <!-- BOTÓN ELIMINAR VEHÍCULO -->
+        <button class="btn-secondary btn-delete-vehiculo-unique">
+          <img src="../img/Delete.svg" alt="Eliminar"> Eliminar vehículo
+        </button>
+
+      </div>
+
+      <!-- RIGHT: FORMULARIO -->
+      <div class="modal-right-col-unique">
+        <div class="modal-form-block-unique">
+          <div class="modal-form-row-unique">
+            <label>Tipo de vehículo</label>
+            <select class="tipo-vehiculo">
+              <option value="">Seleccionar tipo</option>
+              <option value="camion">Camión</option>
+              <option value="bus">Bus / Van</option>
+              <option value="camioneta">Camioneta</option>
+              <option value="3/4">Camión 3/4</option>
+              <option value="rampla">Rampla</option>
+            </select>
+          </div>
+          <div class="modal-form-row-unique">
+            <label>Marca</label>
+            <select class="marca" disabled>
+              <option value="">Seleccionar marca</option>
+            </select>
+          </div>
+          <div class="modal-form-row-unique">
+            <label>Modelo</label>
+            <select class="modelo" disabled>
+              <option value="">Seleccionar modelo</option>
+            </select>
+          </div>
+          <div class="modal-form-row-unique">
+            <label>Año</label>
+            <input type="number" class="anio" placeholder="Digitar año" onwheel="this.blur()">
+          </div>
+          <div class="modal-form-row-unique">
+            <label>Motor (opcional)</label>
+            <input type="text" class="motor" placeholder="Digitar motor">
+          </div>
+          <div class="modal-form-row-unique">
+            <label>Patente</label>
+            <input type="text" class="patente" placeholder="Digitar patente">
+          </div>
+        </div>
+
+        <div class="modal-actions-unique">
+          <button class="btn-secondary modal-cancelar-unique">Cancelar</button>
+          <button class="btn-primary modal-guardar-unique">Guardar cambios</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- OVERLAY NUEVA FLOTA (VERSIÓN RENOMBRADA) -->
+<div id="overlay-nueva-flota" class="overlay-flota" aria-hidden="true">
+  <div class="modal-flota">
+    
+    <!-- HEADER -->
+    <div class="modal-flota-header">
+      <span class="modal-flota-title">Agregar vehículos</span>
+      <button id="btnCerrar" class="close-flota-btn">✕</button>
+    </div>
+
+    <!-- BODY -->
+    <div class="modal-flota-body">
+      <div class="section">
+        <h3>Carga manual (uno a uno)</h3>
+        <button class="btn-secondary" id="btn-abrir-segunda-modal">
+  Agregar vehículos
+</button>
+
+
+
+      </div>
+
+      <div class="section">
+        <h3>Carga masiva (subir excel)</h3>
+       <button class="btn-primary btn-white-svg">
+  Descargar plantilla
+  <img src="../img/descargarrr.svg" alt="descargar">
+</button>
+      </div>
+
+      <div class="section">
+        <div id="dropzone" class="dropzone">
+          <img src="../img/Subir plantilla.svg" alt="Subir plantilla">
+          <p>Arrastrar o subir el archivo</p>
+        </div>
+        <p id="fileName" class="nf-file-name"></p>
+        <input id="fileInput" type="file" hidden>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL 2 — AGREGAR VEHÍCULOS (Carrusel como Nueva Flota) -->
+<div id="overlay-formulario-editar" class="overlay-flota" aria-hidden="true">
+  <div class="modal-flota modal-grande-editar">
+
+    <div class="modal-flota-header">
+      <span class="modal-flota-title">Agregar vehículos</span>
+      <button id="btnCerrarFormularioEditar" class="close-flota-btn">✕</button>
+    </div>
+
+    <div class="modal-flota-body">
+
+      <div id="modal-agregar-vehiculos" class="modal-listado-container">
+
+        <!-- HEADER CARRUSEL -->
+        <div class="pagina-header top-bar">
+          <button class="btn-text-page btn-add-page-modal">
+            <img src="../img/Signo más.svg">
+            <span>Agregar nueva página</span>
+          </button>
+
+          <div class="pagina-indicator">
+            <button class="pagina-prev-modal">&lt;</button>
+            <span class="pagina-info-modal">Página 1 de 1</span>
+            <button class="pagina-next-modal">&gt;</button>
+          </div>
+        </div>
+
+        <!-- CARRUSEL DE PÁGINAS -->
+        <div class="paginas-wrapper-modal">
+
+          <!-- PÁGINA 1 -->
+          <div class="pagina-container-modal" data-pagina="1">
+
+            <div class="listados-row modal-listados-row">
+
+              <!-- LISTADO 1 -->
+              <div class="listado listado-modal">
+                <label>Tipo de vehículo</label>
+                <select class="tipo-vehiculo-modal">
+                  <option value="">Seleccionar tipo</option>
+                  <option value="camion">Camión</option>
+                  <option value="bus">Bus / Van</option>
+                  <option value="camioneta">Camioneta</option>
+                  <option value="3/4">3/4</option>
+                  <option value="rampla">Rámpla</option>
+                </select>
+
+                <label>Marca</label>
+                <select class="marca-modal" disabled>
+                  <option value="">Seleccionar marca</option>
+                </select>
+
+                <label>Modelo</label>
+                <select class="modelo-modal" disabled>
+                  <option value="">Seleccionar modelo</option>
+                </select>
+
+                <label>Año</label>
+                <input type="text" class="anio-modal" placeholder="Año">
+
+                <label>Motor (opcional)</label>
+                <input type="text" class="motor-modal" placeholder="Motor">
+
+                <label>Patente</label>
+                <input type="text" class="patente-modal" placeholder="Patente">
+              </div>
+
+              <!-- LISTADO 2 -->
+              <div class="listado listado-modal">
+                <label>Tipo de vehículo</label>
+                <select class="tipo-vehiculo-modal">
+                  <option value="">Seleccionar tipo</option>
+                  <option value="camion">Camión</option>
+                  <option value="bus">Bus / Van</option>
+                  <option value="camioneta">Camioneta</option>
+                  <option value="3/4">3/4</option>
+                  <option value="rampla">Rámpla</option>
+                </select>
+
+                <label>Marca</label>
+                <select class="marca-modal" disabled>
+                  <option value="">Seleccionar marca</option>
+                </select>
+
+                <label>Modelo</label>
+                <select class="modelo-modal" disabled>
+                  <option value="">Seleccionar modelo</option>
+                </select>
+
+                <label>Año</label>
+                <input type="text" class="anio-modal" placeholder="Año">
+
+                <label>Motor (opcional)</label>
+                <input type="text" class="motor-modal" placeholder="Motor">
+
+                <label>Patente</label>
+                <input type="text" class="patente-modal" placeholder="Patente">
+              </div>
+
+              <!-- LISTADO 3 -->
+              <div class="listado listado-modal">
+                <label>Tipo de vehículo</label>
+                <select class="tipo-vehiculo-modal">
+                  <option value="">Seleccionar tipo</option>
+                  <option value="camion">Camión</option>
+                  <option value="bus">Bus / Van</option>
+                  <option value="camioneta">Camioneta</option>
+                  <option value="3/4">3/4</option>
+                  <option value="rampla">Rámpla</option>
+                </select>
+
+                <label>Marca</label>
+                <select class="marca-modal" disabled>
+                  <option value="">Seleccionar marca</option>
+                </select>
+
+                <label>Modelo</label>
+                <select class="modelo-modal" disabled>
+                  <option value="">Seleccionar modelo</option>
+                </select>
+
+                <label>Año</label>
+                <input type="text" class="anio-modal" placeholder="Año">
+
+                <label>Motor (opcional)</label>
+                <input type="text" class="motor-modal" placeholder="Motor">
+
+                <label>Patente</label>
+                <input type="text" class="patente-modal" placeholder="Patente">
+              </div>
+
+            </div> <!-- listados-row -->
+
+          </div> <!-- página 1 -->
+
+        </div> <!-- wrapper -->
+
+      </div> <!-- modal-listado-container -->
+
+      <!-- FOOTER -->
+      <div class="footer-modal-editar">
+        <div class="contador-flota">
+          Total de vehículos: <span id="total-vehiculos-editar">0</span> |
+          Total de modelos: <span id="total-modelos-editar">0</span>
+        </div>
+
+      <button id="btn-agregar-vehiculo-final" class="btn-primary btn-disabled" disabled>
+
+          Agregar vehículos
+        </button>
+      </div>
+
+    </div> <!-- modal-body -->
+
+  </div> <!-- modal -->
+</div>
+
+
+
+
+
+
+</main>
+
+
+<script src="../script.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Starclutch - Mis Flotas</title>
+  <link rel="stylesheet" href="../styles.css">
+
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- NAV LATERAL -->
+  <nav class="sidebar">
+    <div class="logo">
+      <img src="../img/Logo starclutch web.svg" alt="Logo Starclutch">
+    </div>
+
+    <div class="user-info">
+      <button class="btn-text"><span class="icon-right"><img src="../img/Usuario.svg" alt="Usuario"></span>Hola, <strong>Gonzalo Vidal</strong></button>
+
+    </div>
+
+   <div class="search-general">
+  <input type="text" placeholder="Búsqueda general" class="input-general">
+  <button class="btn-search-general">
+    <img src="../img/Buscar.svg" alt="Buscar">
+  </button>
+</div>
+
+
+
+
+    <ul class="menu">
+      <li><a href="../mis flotas/index.html"><img src="../img/Agregar flota.svg" alt="Ver mi flotas"> Mis flotas</a></li>
+      <li>
+    <a href="../ofertas exclusivas/index.html">
+      <span class="icon"><img src="../img/Descuento.svg" alt="Ofertas"></span>
+      Ofertas exclusivas
+    </a>
+  </li>
+      <li><a href="../lista de repuestos/index.html"><img src="../img/Productos.svg" alt="Ver mis repuestos"> Lista de repuestos</a></li>
+      <li><a href="../estado de la cuenta/index.html"><img src="../img/bill-01 1.svg" alt="Ver mis repuestos"> Estado de cuenta</a></li>
+      <li><a href="../mis compras/index.html.html"><img src="../img/miscompras.svg" alt="Ver mis compras"> Mis compras </a></li>
+    </ul>
+
+    <footer class="sidebar-footer">
+  <a href="https://starclutch.cl/repuestos" 
+     target="_blank" 
+     rel="noopener noreferrer"
+     class="btn-text footer-link">
+     <span class="icon-left"><img src="../img/Logo SC.svg" alt="Ver mis repuestos"></span> Nosotros
+  </a>
+  <p>Starclutch S.p.A<br>© Todos los derechos reservados 2025</p>
+</footer>
+
+
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-content">
+    <div class="page-container">
+
+      <!-- HEADER -->
+<header class="main-header">
+  <!-- Bloque IZQUIERDO -->
+  <div class="header-left">
+    <img src="../img/Agregar flota.svg" alt="Icono Mis Flotas" class="icono-header">
+    <h1>Mis flotas</h1>
+  </div>
+
+  <!-- Bloque DERECHO -->
+  <div class="header-actions">
+    <button class="btn-primary">
+      Mantenimiento de la flota 
+      <span class="icon-right"><img src="../img/mantención.svg" alt="Mantenimiento"></span>
+    </button>
+
+    <button class="btn-text">
+      <span class="icon-left"><img src="../img/info_471662-01 1.svg" alt="Ayuda"></span> Ayuda
+    </button>
+
+    <button class="btn-text">
+      <span class="icon-left"><img src="../img/carrito.svg" alt="Carrito"></span> Carrito
+    </button>
+
+    <button class="btn-text">
+      <span class="icon-left"><img src="../img/Alerta.svg" alt="Notificaciones"></span> Notificaciones
+    </button>
+  </div>
+</header>
+
+       <!-- FLEET: carrusel con 2 filas y 5 visibles por página -->
+    
+
+
+        <div class="section-header">
+          <h2>Todos los vehículos</h2>
+          <div class="section-actions">
+           <select id="select-flota">
+  <option value="">Seleccionar flota</option>
+</select>
+            <button class="btn-primary" id="btn-nueva-flota">
+  Nueva flota <img src="../img/Signo más.svg" alt="Nueva flota">
+</button>
+
+
+
+
+<!-- OVERLAY NUEVA FLOTA (VERSIÓN RENOMBRADA) -->
+<div id="overlay-nueva-flota" class="overlay-flota" aria-hidden="true">
+  <div class="modal-flota">
+    
+    <!-- HEADER -->
+    <div class="modal-flota-header">
+      <span class="modal-flota-title">Nueva flota</span>
+      <button id="btnCerrar" class="close-flota-btn">✕</button>
+    </div>
+
+    <!-- BODY -->
+    <div class="modal-flota-body">
+      <div class="section">
+        <h3>Carga manual (uno a uno)</h3>
+        <a href="nueva flota.html" class="btn-secondary">
+  Agregar vehículos
+</a>
+
+      </div>
+
+      <div class="section">
+        <h3>Carga masiva (subir excel)</h3>
+       <button class="btn-primary btn-white-svg">
+  Descargar plantilla
+  <img src="../img/descargarrr.svg" alt="descargar">
+</button>
+      </div>
+
+      <div class="section">
+        <div id="dropzone" class="dropzone">
+          <img src="../img/Subir plantilla.svg" alt="Subir plantilla">
+          <p>Arrastrar o subir el archivo</p>
+        </div>
+        <p id="fileName" class="nf-file-name"></p>
+        <input id="fileInput" type="file" hidden>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+           <a id="btn-editar-flota" class="btn-secondary">
+  Editar flota 
+  <img src="../img/Editar flota.svg" alt="Editar flota">
+</a>
+
+            
+            
+  <!-- 🔍 Buscador de patente -->
+<!-- Buscador patente -->
+<div class="search-patente">
+  <input type="text" placeholder="Buscar patente" class="input-patente">
+  <button class="btn-search-patente">
+    <img src="../img/Buscar.svg" alt="Buscar">
+  </button>
+  
+</div>
+
+
+
+<button id="btn-filtrar-vehiculos" class="btn-text">
+  Filtrar <img src="../img/Filtros.svg" alt="Filtros">
+</button>
+
+
+          </div>
+        </div>
+
+
+        
+     <section class="main-carousel">
+  <div class="carousel" data-rows="2" data-cols="5">
+    <button class="carousel-btn prev" aria-label="Anterior">‹</button>
+    <div class="carousel-viewport">
+      <div class="carousel-track">
+        <!-- Tarjetas de ejemplo -->
+        <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../img/americano.png" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+      <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+         <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+              <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+         <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+         <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+         <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+         <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+         <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+         <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+         <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+         <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+         <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+        <!-- Repite tarjetas según necesites -->
+      </div>
+    </div>
+    <button class="carousel-btn next" aria-label="Siguiente">›</button>
+    <ul class="carousel-indicators"></ul>
+  </div>
+</section>
+
+<section class="favorites-section">
+  <div class="section-header"><h2>Vehículos favoritos</h2></div>
+  <div class="carousel" data-rows="1" data-cols="4">
+    <button class="carousel-btn prev" aria-label="Anterior favorito">‹</button>
+    <div class="carousel-viewport">
+      <div class="carousel-track">
+        <!-- Tarjetas de ejemplo -->
+        <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../img/americano.png" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+        <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+        <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+        <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+        <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+        <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+        <div class="vehicle-card">
+          <div class="vehicle-header">
+            <p class="vehicle-model">R500</p>
+            <img src="../img/scania-logo.svg" alt="Scania" class="vehicle-brand">
+          </div>
+          <img src="../placeholder_truck.svg" alt="Vehículo" class="vehicle-img">
+          <p class="model">TRK-2025-A <span>(Luis Contreras)</span></p>
+           <p class="vehicle-year">Año: <span>2025</span></p> <!-- <- NUEVO -->
+             <!-- Agregar tipo y motor como elementos ocultos -->
+    <span class="vehiculo-tipo" style="display:none;">Camión</span>
+    <span class="vehiculo-motor" style="display:none;">D13C</span>
+        </div>
+        <!-- Repite tarjetas -->
+      </div>
+    </div>
+    <button class="carousel-btn next" aria-label="Siguiente favorito">›</button>
+    <ul class="carousel-indicators"></ul>
+  </div>
+</section>
+
+
+
+  
+  </main>
+  
+
+<script src="../script.js"></script>
+
+
+
+</body>
+</html>
+
+
